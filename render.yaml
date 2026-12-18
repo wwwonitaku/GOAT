@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: goat-daily-vote-api
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: GOOGLE_SCRIPT_URL
+        sync: false
+      - key: SHEET_API_SECRET
+        sync: false
+      - key: AUTH_SECRET
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: TIME_ZONE
+        value: UTC
+      - key: SYNC_INTERVAL_MS
+        value: 300000
